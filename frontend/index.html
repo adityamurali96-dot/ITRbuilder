@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ITR JSON Builder · AY 2026-27</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">VR</span>
+      <div>
+        <h1>ITR JSON Builder</h1>
+        <p>Computation + Prefill → Winman-ready ITR JSON · AY 2026-27</p>
+      </div>
+    </div>
+    <div class="ay-badge">Capital gains excluded — imported into Winman separately</div>
+  </header>
+
+  <main>
+    <!-- STEP 1 — form & regime -->
+    <section class="card" id="step-form">
+      <div class="card-head"><span class="num">1</span><h2>Choose the return &amp; regime</h2></div>
+      <div class="form-grid" id="form-cards"></div>
+      <div class="regime-row">
+        <span class="label">Tax regime</span>
+        <div class="toggle" id="regime-toggle">
+          <button class="reg active" data-regime="NEW">New regime (115BAC)</button>
+          <button class="reg" data-regime="OLD">Old regime</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 — uploads -->
+    <section class="card" id="step-uploads">
+      <div class="card-head"><span class="num">2</span><h2>Upload sources</h2>
+        <span class="hint">Nothing is mandatory — anything missing is flagged, and the ITR still generates.</span>
+      </div>
+      <div class="upload-grid">
+        <div class="drop" data-kind="prefill">
+          <div class="drop-title">Prefill JSON <span class="tag req">recommended</span></div>
+          <div class="drop-desc">Downloaded from the e-Filing portal — fills identity, TDS, challans, bank, Chapter VI-A, last-year AL.</div>
+          <input type="file" accept=".json" hidden />
+          <button class="browse">Choose file…</button>
+          <div class="file-state"></div>
+          <div class="preview"></div>
+        </div>
+        <div class="drop" data-kind="computation">
+          <div class="drop-title">Computation (Excel) <span class="tag req">recommended</span></div>
+          <div class="drop-desc">The firm's computation workbook — income heads, deductions and tax figures.</div>
+          <input type="file" accept=".xlsx,.xlsm,.xls" hidden />
+          <button class="browse">Choose file…</button>
+          <div class="file-state"></div>
+          <div class="preview"></div>
+        </div>
+        <div class="drop" data-kind="al">
+          <div class="drop-title">Assets &amp; Liabilities <span class="tag opt">optional</span></div>
+          <div class="drop-desc">Schedule AL workbook (mandatory when total income &gt; ₹50L).</div>
+          <input type="file" accept=".xlsx,.xlsm,.xls" hidden />
+          <button class="browse">Choose file…</button>
+          <div class="file-state"></div>
+          <div class="preview"></div>
+        </div>
+        <div class="drop" data-kind="fa">
+          <div class="drop-title">Foreign Assets <span class="tag opt">optional</span></div>
+          <div class="drop-desc">Schedule FA workbook (residents holding foreign assets).</div>
+          <input type="file" accept=".xlsx,.xlsm,.xls" hidden />
+          <button class="browse">Choose file…</button>
+          <div class="file-state"></div>
+          <div class="preview"></div>
+        </div>
+      </div>
+      <div id="upload-warnings" class="warn-strip"></div>
+    </section>
+
+    <!-- generate -->
+    <section class="generate-row">
+      <button id="generate" class="primary">Generate ITR JSON →</button>
+      <span id="gen-status"></span>
+    </section>
+
+    <!-- STEP 3 — results -->
+    <section class="card hidden" id="step-results">
+      <div class="card-head"><span class="num">3</span><h2>Review &amp; download</h2>
+        <button id="download" class="primary small">⬇ Download ITR JSON</button>
+      </div>
+      <div id="result-banner"></div>
+      <div class="result-cols">
+        <div class="col">
+          <h3>Assessee</h3><div id="r-assessee" class="kv"></div>
+          <h3>Income heads</h3><div id="r-income" class="kv"></div>
+          <h3>Chapter VI-A deductions</h3><div id="r-deductions" class="kv"></div>
+          <h3>Taxes paid</h3><div id="r-taxes" class="kv"></div>
+          <h3>Disclosure schedules</h3><div id="r-disclosure" class="kv"></div>
+        </div>
+        <div class="col">
+          <h3>Validation <span class="hint">(CBDT cross-field checks)</span></h3>
+          <div id="r-validation" class="findings"></div>
+          <h3>Warnings</h3>
+          <div id="r-warnings" class="findings"></div>
+          <h3>Unmapped computation lines <span class="hint">(not placed — review)</span></h3>
+          <div id="r-unmapped" class="findings"></div>
+        </div>
+      </div>
+      <details class="json-preview">
+        <summary>View generated ITR JSON</summary>
+        <pre id="r-json"></pre>
+      </details>
+    </section>
+  </main>
+  <footer>Local tool · data stays on this machine · <span id="sid-label"></span></footer>
+  <script src="app.js"></script>
+</body>
+</html>

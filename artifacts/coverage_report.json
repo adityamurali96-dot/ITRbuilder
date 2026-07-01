@@ -1,0 +1,549 @@
+{
+  "stats": {
+    "excels": 168,
+    "paired": 156,
+    "unpaired": 12,
+    "rows_matched": 7789,
+    "rows_unmatched": 29977,
+    "support_sheets": 1032
+  },
+  "json_indexed": 215,
+  "top_unmapped": [
+    {
+      "form": "ITR3",
+      "head": null,
+      "tokens": [
+        "cash",
+        "nse",
+        "trading"
+      ],
+      "count": 1353
+    },
+    {
+      "form": "ITR3",
+      "head": "CAPITAL_GAINS",
+      "tokens": [
+        "equity"
+      ],
+      "count": 563
+    },
+    {
+      "form": "ITR3",
+      "head": "TDS",
+      "tokens": [
+        "194jb"
+      ],
+      "count": 362
+    },
+    {
+      "form": "ITR4",
+      "head": "TDS",
+      "tokens": [
+        "194jb"
+      ],
+      "count": 349
+    },
+    {
+      "form": "ITR3",
+      "head": null,
+      "tokens": [
+        "fno",
+        "nse"
+      ],
+      "count": 317
+    },
+    {
+      "form": "ITR2",
+      "head": "OTHER_SOURCES",
+      "tokens": [
+        "opening"
+      ],
+      "count": 219
+    },
+    {
+      "form": "ITR2",
+      "head": "OTHER_SOURCES",
+      "tokens": [
+        "closing"
+      ],
+      "count": 207
+    },
+    {
+      "form": "ITR3",
+      "head": null,
+      "tokens": [
+        "cash",
+        "nse"
+      ],
+      "count": 186
+    },
+    {
+      "form": "ITR2",
+      "head": "OTHER_SOURCES",
+      "tokens": [
+        "interest",
+        "sb"
+      ],
+      "count": 174
+    },
+    {
+      "form": "ITR3",
+      "head": "OTHER_SOURCES",
+      "tokens": [
+        "sft"
+      ],
+      "count": 160
+    },
+    {
+      "form": "ITR2",
+      "head": null,
+      "tokens": [
+        "long",
+        "term"
+      ],
+      "count": 152
+    },
+    {
+      "form": "ITR2",
+      "head": null,
+      "tokens": [
+        "short",
+        "term"
+      ],
+      "count": 136
+    },
+    {
+      "form": "ITR2",
+      "head": "TAXPAID",
+      "tokens": [
+        "payable",
+        "tax"
+      ],
+      "count": 133
+    },
+    {
+      "form": "ITR2",
+      "head": "CAPITAL_GAINS",
+      "tokens": [
+        "consideration",
+        "sale"
+      ],
+      "count": 113
+    },
+    {
+      "form": "ITR3",
+      "head": null,
+      "tokens": [
+        "sbi"
+      ],
+      "count": 98
+    },
+    {
+      "form": "ITR3",
+      "head": null,
+      "tokens": [
+        "fund",
+        "mutual",
+        "sale",
+        "securities",
+        "units"
+      ],
+      "count": 94
+    },
+    {
+      "form": "ITR3",
+      "head": "OTHER_SOURCES",
+      "tokens": [
+        "opening"
+      ],
+      "count": 92
+    },
+    {
+      "form": "ITR2",
+      "head": null,
+      "tokens": [
+        "31015181823",
+        "fund",
+        "invesco",
+        "liquid"
+      ],
+      "count": 92
+    },
+    {
+      "form": "ITR3",
+      "head": null,
+      "tokens": [
+        "049407",
+        "sbi"
+      ],
+      "count": 92
+    },
+    {
+      "form": "ITR3",
+      "head": "OTHER_SOURCES",
+      "tokens": [
+        "closing"
+      ],
+      "count": 88
+    },
+    {
+      "form": "ITR3",
+      "head": "OTHER_SOURCES",
+      "tokens": [
+        "interest",
+        "sb"
+      ],
+      "count": 86
+    },
+    {
+      "form": "ITR2",
+      "head": null,
+      "tokens": [
+        "006",
+        "140603",
+        "hsbc",
+        "jnagar",
+        "nre"
+      ],
+      "count": 84
+    },
+    {
+      "form": "ITR2",
+      "head": null,
+      "tokens": [
+        "apl",
+        "apollo",
+        "ine702c01027",
+        "tubes"
+      ],
+      "count": 74
+    },
+    {
+      "form": "ITR2",
+      "head": null,
+      "tokens": [
+        "dividend"
+      ],
+      "count": 66
+    },
+    {
+      "form": "ITR3",
+      "head": "TAXPAID",
+      "tokens": [
+        "payable",
+        "tax"
+      ],
+      "count": 65
+    },
+    {
+      "form": "ITR2",
+      "head": "OTHER_SOURCES",
+      "tokens": [
+        "dividend"
+      ],
+      "count": 65
+    },
+    {
+      "form": "ITR1",
+      "head": "OTHER_SOURCES",
+      "tokens": [
+        "interest",
+        "sb"
+      ],
+      "count": 63
+    },
+    {
+      "form": "ITR2",
+      "head": "OTHER_SOURCES",
+      "tokens": [
+        "upi"
+      ],
+      "count": 62
+    },
+    {
+      "form": "ITR2",
+      "head": "OTHER_SOURCES",
+      "tokens": [
+        "interest"
+      ],
+      "count": 60
+    },
+    {
+      "form": "ITR3",
+      "head": "BUSINESS",
+      "tokens": [
+        "morgan",
+        "stanley"
+      ],
+      "count": 60
+    },
+    {
+      "form": "ITR2",
+      "head": "OTHER_SOURCES",
+      "tokens": [
+        "hdfc"
+      ],
+      "count": 57
+    },
+    {
+      "form": "ITR1",
+      "head": "OTHER_SOURCES",
+      "tokens": [
+        "opening"
+      ],
+      "count": 56
+    },
+    {
+      "form": "ITR1",
+      "head": "OTHER_SOURCES",
+      "tokens": [
+        "closing"
+      ],
+      "count": 56
+    },
+    {
+      "form": "ITR3",
+      "head": "CAPITAL_GAINS",
+      "tokens": [
+        "consideration",
+        "sale"
+      ],
+      "count": 52
+    },
+    {
+      "form": "ITR2",
+      "head": "OTHER_SOURCES",
+      "tokens": [
+        "bse",
+        "etf",
+        "icici",
+        "liquid",
+        "prudential",
+        "rate"
+      ],
+      "count": 52
+    },
+    {
+      "form": "ITR1",
+      "head": "TAXPAID",
+      "tokens": [
+        "payable",
+        "tax"
+      ],
+      "count": 50
+    },
+    {
+      "form": "ITR2",
+      "head": null,
+      "tokens": [
+        "kotak",
+        "liquid"
+      ],
+      "count": 49
+    },
+    {
+      "form": "ITR3",
+      "head": null,
+      "tokens": [
+        "tsla"
+      ],
+      "count": 47
+    },
+    {
+      "form": "ITR3",
+      "head": "OTHER_SOURCES",
+      "tokens": [
+        "itc"
+      ],
+      "count": 46
+    },
+    {
+      "form": "ITR2",
+      "head": "OTHER_SOURCES",
+      "tokens": [
+        "imps"
+      ],
+      "count": 45
+    },
+    {
+      "form": "ITR2",
+      "head": "OTHER_SOURCES",
+      "tokens": [
+        "account",
+        "no"
+      ],
+      "count": 44
+    },
+    {
+      "form": "ITR3",
+      "head": null,
+      "tokens": [
+        "nflx"
+      ],
+      "count": 44
+    },
+    {
+      "form": "ITR2",
+      "head": null,
+      "tokens": [
+        "esop",
+        "sold"
+      ],
+      "count": 44
+    },
+    {
+      "form": "ITR2",
+      "head": null,
+      "tokens": [
+        "foods",
+        "ine619a01035",
+        "patanjali"
+      ],
+      "count": 43
+    },
+    {
+      "form": "ITR2",
+      "head": null,
+      "tokens": [
+        "nfo"
+      ],
+      "count": 43
+    },
+    {
+      "form": "ITR3",
+      "head": "OTHER_SOURCES",
+      "tokens": [
+        "hdfc"
+      ],
+      "count": 41
+    },
+    {
+      "form": "ITR3",
+      "head": "OTHER_SOURCES",
+      "tokens": [
+        "interest"
+      ],
+      "count": 41
+    },
+    {
+      "form": "ITR2",
+      "head": null,
+      "tokens": [
+        "aptlim"
+      ],
+      "count": 41
+    },
+    {
+      "form": "ITR2",
+      "head": null,
+      "tokens": [
+        "asset",
+        "cash",
+        "fund",
+        "management",
+        "mirae"
+      ],
+      "count": 41
+    },
+    {
+      "form": "ITR2",
+      "head": "OTHER_SOURCES",
+      "tokens": [
+        "neft"
+      ],
+      "count": 40
+    },
+    {
+      "form": "ITR2",
+      "head": "CAPITAL_GAINS",
+      "tokens": [
+        "acquisition",
+        "cost"
+      ],
+      "count": 40
+    },
+    {
+      "form": "ITR3",
+      "head": null,
+      "tokens": [
+        "arkk"
+      ],
+      "count": 40
+    },
+    {
+      "form": "ITR2",
+      "head": null,
+      "tokens": [
+        "airtel",
+        "bharti",
+        "in9397d01014",
+        "pp"
+      ],
+      "count": 40
+    },
+    {
+      "form": "ITR3",
+      "head": null,
+      "tokens": [
+        "coal"
+      ],
+      "count": 39
+    },
+    {
+      "form": "ITR3",
+      "head": null,
+      "tokens": [
+        "hdfc"
+      ],
+      "count": 39
+    },
+    {
+      "form": "ITR2",
+      "head": "OTHER_SOURCES",
+      "tokens": [
+        "fd",
+        "interest"
+      ],
+      "count": 37
+    },
+    {
+      "form": "ITR2",
+      "head": null,
+      "tokens": [
+        "au",
+        "finance",
+        "ine949l01017",
+        "small"
+      ],
+      "count": 37
+    },
+    {
+      "form": "ITR2",
+      "head": "OTHER_SOURCES",
+      "tokens": [
+        "no"
+      ],
+      "count": 36
+    },
+    {
+      "form": "ITR2",
+      "head": "OTHER_SOURCES",
+      "tokens": [
+        "state"
+      ],
+      "count": 36
+    },
+    {
+      "form": "ITR2",
+      "head": null,
+      "tokens": [
+        "007",
+        "140603",
+        "hsbc",
+        "jnagar",
+        "nro"
+      ],
+      "count": 36
+    }
+  ]
+}
