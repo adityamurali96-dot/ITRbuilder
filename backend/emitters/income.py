@@ -14,6 +14,7 @@ from ..core.ir import Regime, TaxFacts
 from ..core.pathset import rupees
 
 NEW_REGIME_STD_DED = 75000
+OLD_REGIME_STD_DED = 50000
 
 
 @dataclass
@@ -41,8 +42,11 @@ def compute_salary(facts: TaxFacts) -> SalaryCalc:
     gross = base + perq + pil
     exempt = abs(sum(a.amount for src in s.sources for a in src.exempt_allowances))
     # Deduction components may be parsed with a "less:" sign — take magnitude (JSON wants ≥0).
-    # Standard deduction u/s 16(ia) is statutorily capped (schema maximum 75,000).
-    std = min(abs(s.standard_deduction_16ia), NEW_REGIME_STD_DED)
+    # Standard deduction u/s 16(ia) is statutorily capped: ₹75,000 under the new regime,
+    # ₹50,000 under the old (the schema maximum of 75,000 alone would let an old-regime
+    # over-claim through).
+    std_cap = NEW_REGIME_STD_DED if facts.filing.regime == Regime.NEW else OLD_REGIME_STD_DED
+    std = min(abs(s.standard_deduction_16ia), std_cap)
     if facts.filing.regime == Regime.NEW and gross and not std:
         std = min(NEW_REGIME_STD_DED, gross)
     ent = abs(s.entertainment_16ii) if facts.filing.regime == Regime.OLD else 0
@@ -215,9 +219,9 @@ def schedule_hp(facts: TaxFacts) -> tuple[dict, int]:
             "Rentdetails": {
                 "AnnualLetableValue": p["alv"], "AnnualOfPropOwned": p["alv"],
                 "LocalTaxes": p["muni"], "TotalUnrealizedAndTax": p["muni"],
-                "BalanceALVTax": p["balance"], "ThirtyPercentOfBalance": p["thirty"],
-                "TotalDuductions": rupees(p["thirty"] + p["interest"]),
-                "IntOnBorwCapital": p["interest"], "IncomeOfHP": p["income"],
+                "BalanceALV": p["balance"], "ThirtyPercentOfBalance": p["thirty"],
+                "TotalDeduct": rupees(p["thirty"] + p["interest"]),
+                "IntOnBorwCap": p["interest"], "IncomeOfHP": p["income"],
             },
         })
     return {"PropertyDetails": out, "TotalIncomeChargeableUnHP": total}, total

@@ -122,6 +122,7 @@ def via_dicts(facts: TaxFacts) -> tuple[dict, dict, int]:
     senior-citizen 80TTA/80TTB rule — via ``core.dependencies``."""
     ctx = dep.context(facts)
     usr, ded = {}, {}
+    claimed_total = 0
     total = 0
     for sec, amt in facts.deductions.items.items():
         key = _SECTION_KEY.get(sec)
@@ -132,11 +133,15 @@ def via_dicts(facts: TaxFacts) -> tuple[dict, dict, int]:
         # schema fields enforce a maximum). The over-claim itself is flagged by the validator.
         claimed = min(gross, _CAPS.get(sec, gross))
         usr[key] = claimed
+        claimed_total += claimed
         allowed_ok, _reason = dep.deduction_eligibility(sec, ctx)
         allowed = claimed if allowed_ok else 0
         ded[key] = allowed
         total += allowed
-    usr["TotalChapVIADeductions"] = total
+    # Each block's total must equal the sum of its own rows (CBDT cross-field rule): the
+    # claimed (Usr) total is the sum of the capped claims, the eligible (Deduct) total is
+    # the sum of what survives the conditional dependencies.
+    usr["TotalChapVIADeductions"] = claimed_total
     ded["TotalChapVIADeductions"] = total
     return usr, ded, total
 
@@ -275,9 +280,9 @@ def schedule_tds2(facts: TaxFacts) -> dict | None:
 def apply_old_regime_10iea(filing_status: dict, facts: TaxFacts, *, itr3: bool = False) -> None:
     """ITR-3 / ITR-4 don't carry OptOutNewTaxRegime — opting for the OLD regime is signalled
     via the Form 10-IEA flags. New regime is the default (no flag needed)."""
+    filing_status.pop("OptOutNewTaxRegime", None)   # not a schema key on ITR-3/4, either regime
     if facts.filing.regime != Regime.OLD:
         return
-    filing_status.pop("OptOutNewTaxRegime", None)
     filing_status["F10IEACurrAYOldRegime"] = "Y"
     if itr3:
         filing_status["OptOldRegimeCurrAY"] = "Y"
@@ -319,9 +324,14 @@ def tax_figures(facts: TaxFacts) -> dict:
     }
 
 
-def build_verification(facts: TaxFacts) -> dict:
+def build_verification(facts: TaxFacts, *, with_date: bool = True) -> dict:
+    """Verification block. The flat forms (ITR-1/4) have no ``Date`` field in their schema —
+    pass ``with_date=False`` for them."""
     p = facts.personal
     full = " ".join(x for x in (p.first_name, p.middle_name, p.surname) if x)
-    return {"Declaration": {"AssesseeVerName": full, "AssesseeVerPAN": p.pan or "",
-                            "FatherName": p.father_name or ""},
-            "Capacity": "S", "Date": "2026-06-25", "Place": p.address.city or "Bengaluru"}
+    out = {"Declaration": {"AssesseeVerName": full, "AssesseeVerPAN": p.pan or "",
+                           "FatherName": p.father_name or ""},
+           "Capacity": "S", "Place": p.address.city or "Bengaluru"}
+    if with_date:
+        out["Date"] = "2026-06-25"
+    return out

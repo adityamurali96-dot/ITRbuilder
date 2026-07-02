@@ -104,13 +104,22 @@ class AssetsAdapter:
 
     # -- sheet picker ------------------------------------------------------------
     @staticmethod
-    def _best_sheet(path, name_hints):
+    def _hint_matches(name: str, hint: str) -> bool:
+        """Short hints ('al', 'fa') must match a whole word of the sheet name — a plain
+        substring test would let 'al' capture 'Salary' or 'fa' capture 'Default'."""
+        low = name.lower()
+        if len(hint) <= 2:
+            return hint in low.replace("&", " ").replace("-", " ").replace("_", " ").split()
+        return hint in low
+
+    @classmethod
+    def _best_sheet(cls, path, name_hints):
         """Prefer a sheet whose name matches a hint; else the one with most labelled value rows."""
         try:
             names = xlsx_reader.sheet_names(path)
         except Exception:
             return None
-        named = [n for n in names if any(h in n.lower() for h in name_hints)]
+        named = [n for n in names if any(cls._hint_matches(n, h) for h in name_hints)]
         order = named + [n for n in names if n not in named]
         best, best_rows = None, -1
         for n in order:

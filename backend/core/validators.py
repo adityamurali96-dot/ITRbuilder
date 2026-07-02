@@ -56,7 +56,9 @@ def validate_facts(facts: TaxFacts, form: str) -> list[dict]:
     _hp, hp_total = income.compute_hp(facts)
     os_ = income.compute_os(facts)
     biz = round(facts.business_income + sum(p.presumptive_income for p in facts.presumptive))
-    gti = sal.total + hp_total + os_.gross + biz
+    # GTI after the HP-loss set-off — the same figure the emitters put in the JSON (a raw
+    # sum would false-flag GTI_MISMATCH whenever home-loan interest produces an HP loss).
+    gti = income.head_totals(facts).gti
 
     _identity(facts, out)
     _deductions(facts, ctx, gti, out)

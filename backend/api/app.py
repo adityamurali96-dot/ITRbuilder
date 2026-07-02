@@ -59,7 +59,10 @@ async def upload(sid: str, kind: str, file: UploadFile = File(...)):
     s = _session(sid)
     if kind not in UPLOAD_KINDS:
         raise HTTPException(400, f"Unknown upload kind: {kind}")
-    dest = s["dir"] / f"{kind}_{file.filename}"
+    # keep only the base name — a filename carrying path separators must not be able to
+    # write outside the session dir (or crash the endpoint).
+    safe_name = Path(file.filename or "upload").name or "upload"
+    dest = s["dir"] / f"{kind}_{safe_name}"
     with open(dest, "wb") as fh:
         shutil.copyfileobj(file.file, fh)
     s["files"][kind] = str(dest)

@@ -86,7 +86,9 @@ def _review(facts: TaxFacts, form: str) -> dict:
     os_ = income.compute_os(facts)
     biz = round(facts.business_income + sum(p.presumptive_income for p in facts.presumptive))
     via = sum(facts.deductions.items.values())
-    gti = sal.total + hp_total + os_.gross + biz
+    # GTI after the HP-loss set-off (same arithmetic the emitters use), so the review
+    # figure matches the generated JSON when a home-loan interest loss is present.
+    gti = income.head_totals(facts).gti
     p = facts.personal
     return {
         "assessee": {
