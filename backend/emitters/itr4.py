@@ -83,7 +83,7 @@ def emit(facts: TaxFacts) -> dict:
         },
         "Refund": build_refund(facts, tf["refund"]),
         "ScheduleBP": sched_bp,
-        "Verification": build_verification(facts),
+        "Verification": build_verification(facts, with_date=False),
     }
     for key, val in (("ScheduleIT", schedule_it(facts)),
                      ("TDSonSalaries", schedule_tds1(facts)),
@@ -113,7 +113,7 @@ def _schedule_bp(facts: TaxFacts) -> tuple[dict, int]:
         }
     if ada or (not ad and facts.business_income):
         inc = sum(pb.presumptive_income for pb in ada) or facts.business_income
-        receipts = sum(pb.gross_receipts for pb in ada) or round(inc / 0.5) if inc else 0
+        receipts = sum(pb.gross_receipts for pb in ada) or (round(inc / 0.5) if inc else 0)
         total += rupees(inc)
         bp["NatOfBus44ADA"] = [{"NameOfBusiness": "Profession", "CodeADA": _DEFAULT_44ADA_CODE}]
         bp["PersumptiveInc44ADA"] = {
@@ -139,8 +139,9 @@ def _hp_property(p: dict) -> dict:
         "AsseseeShareProperty": rupees(hp.owner_share_pct),
         "Rentdetails": {
             "AnnualLetableValue": p["alv"], "AnnualOfPropOwned": p["alv"],
-            "LocalTaxes": p["muni"], "BalanceALVTax": p["balance"],
-            "ThirtyPercentOfBalance": p["thirty"], "IntOnBorwCapital": p["interest"],
-            "TotalDuductions": rupees(p["thirty"] + p["interest"]), "IncomeOfHP": p["income"],
+            "LocalTaxes": p["muni"], "TotalUnrealizedAndTax": p["muni"],
+            "BalanceALV": p["balance"],
+            "ThirtyPercentOfBalance": p["thirty"], "IntOnBorwCap": p["interest"],
+            "TotalDeduct": rupees(p["thirty"] + p["interest"]), "IncomeOfHP": p["income"],
         },
     }

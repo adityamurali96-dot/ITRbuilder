@@ -74,7 +74,7 @@ def emit(facts: TaxFacts) -> dict:
             "BalTaxPayable": tf["bal_payable"],
         },
         "Refund": build_refund(facts, tf["refund"]),
-        "Verification": build_verification(facts),
+        "Verification": build_verification(facts, with_date=False),
     }
     for key, val in (("TDSonSalaries", schedule_tds1(facts)),
                      ("TDSonOthThanSals", flat_tds_other(facts)),
@@ -99,8 +99,9 @@ def _hp_property(p: dict) -> dict:
         "AsseseeShareProperty": rupees(hp.owner_share_pct),
         "Rentdetails": {
             "AnnualLetableValue": p["alv"], "AnnualOfPropOwned": p["alv"],
-            "LocalTaxes": p["muni"], "BalanceALVTax": p["balance"],
-            "ThirtyPercentOfBalance": p["thirty"], "IntOnBorwCapital": p["interest"],
-            "TotalDuductions": rupees(p["thirty"] + p["interest"]), "IncomeOfHP": p["income"],
+            "LocalTaxes": p["muni"], "TotalUnrealizedAndTax": p["muni"],
+            "BalanceALV": p["balance"],
+            "ThirtyPercentOfBalance": p["thirty"], "IntOnBorwCap": p["interest"],
+            "TotalDeduct": rupees(p["thirty"] + p["interest"]), "IncomeOfHP": p["income"],
         },
     }

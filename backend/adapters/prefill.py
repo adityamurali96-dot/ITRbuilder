@@ -137,7 +137,7 @@ class PrefillAdapter:
                     ifsc=_g(b, "ifsccode"),
                     bank_name=_g(b, "bankName"),
                     account_no=str(_g(b, "bankAccountNo") or "") or None,
-                    account_type=_g(b, "AccountType"),
+                    account_type=_g(b, "accountType") or _g(b, "AccountType"),
                     use_for_refund=str(_g(b, "useForRefund", default="")).lower() == "true",
                 ))
 
